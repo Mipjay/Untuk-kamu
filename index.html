@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -13,22 +12,6 @@
   box-sizing: border-box;
 }
 
-  <audio id="bgMusic" autoplay loop>
-    <source src="music3.mp3" type="audio/mpeg">
-</audio>
-
-<script>
-window.addEventListener("load", function() {
-    const music = document.getElementById("bgMusic");
-
-    music.volume = 0.5;
-
-    music.play().catch(function(error) {
-        console.log("Autoplay diblokir browser");
-    });
-});
-</script>
-  
 body {
   min-height: 100vh;
   background: linear-gradient(135deg,#ffe0ec,#ffc4dc,#fce4ec);
@@ -157,6 +140,12 @@ button:hover {
 </head>
 
 <body>
+
+<!-- MUSIK BACKGROUND -->
+<audio id="bgMusic" loop preload="auto">
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
 
 <!-- HALAMAN 1 -->
 <section class="page active" id="page1">
@@ -293,8 +282,33 @@ Ulangi dari awal 🔄
 <script>
 
 // PIN RAHASIA
-const PASSWORD = "051126";
+const PASSWORD = "300705";
 
+// MUSIK BACKGROUND
+const music = document.getElementById("bgMusic");
+
+music.volume = 0.5;
+
+let musicStarted = false;
+
+function playMusic() {
+
+  if (!musicStarted) {
+
+    music.play()
+    .then(() => {
+      musicStarted = true;
+    })
+    .catch(error => {
+      console.log("Musik gagal diputar:", error);
+    });
+
+  }
+
+}
+
+
+// CEK PIN
 function checkPin() {
 
   let pin = document.getElementById("pin").value;
@@ -302,6 +316,11 @@ function checkPin() {
   if(pin === PASSWORD) {
 
     document.getElementById("error").innerText = "";
+
+    // PUTAR MUSIK SETELAH PIN BENAR
+    playMusic();
+
+    // PINDAH KE HALAMAN 2
     go(2);
 
   } else {
@@ -312,11 +331,13 @@ function checkPin() {
   }
 }
 
+
 // PIN ENTER
 document.getElementById("pin")
 .addEventListener("keydown", function(e) {
   if(e.key === "Enter") checkPin();
 });
+
 
 // PINDAH HALAMAN
 function go(number) {
@@ -328,6 +349,7 @@ function go(number) {
   .classList.add("active");
 
 }
+
 
 // ANIMASI HATI JATUH
 const emojis = ["💗","💕","💖","💘","🌸","✨"];
